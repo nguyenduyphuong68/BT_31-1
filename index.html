@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Dashboard - Products</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- BoxIcons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Controls Toolbar -->
+            <div class="controls-toolbar">
+                <div class="search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="searchInput" placeholder="Search by title..." oninput="handleSearch()">
+                </div>
+                
+                <div class="actions-box">
+                    <div class="sort-controls">
+                        <span class="label">Sort By:</span>
+                        <button class="btn-sort" id="sortPriceBtn" onclick="handleSort('price')">
+                            Price <i class='bx bx-sort-alt-2'></i>
+                        </button>
+                        <button class="btn-sort" id="sortTitleBtn" onclick="handleSort('title')">
+                            Title <i class='bx bx-sort-alt-2'></i>
+                        </button>
+                    </div>
+
+                    <div class="page-size-control">
+                        <label for="pageSizeSelect">Show:</label>
+                        <select id="pageSizeSelect" onchange="handlePageSizeChange()">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <table class="data-table" id="productTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Images</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Rows will be dynamically injected here -->
+                    </tbody>
+                </table>
+                <div id="loadingIndicator" class="loading">
+                    <i class='bx bx-loader-alt bx-spin'></i> Loading data...
+                </div>
+                <div id="emptyState" class="empty-state hidden">
+                    <i class='bx bx-folder-open'></i>
+                    <p>No products found</p>
+                </div>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="pagination-controls">
+                <div class="pagination-buttons" id="paginationBox">
+                    <!-- Pagination buttons dynamically generated -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
